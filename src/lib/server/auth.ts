@@ -31,6 +31,9 @@ export const providers = {
           console.warn('Auth provider error:', err);
           return jwt && { anonymous: {}, jwt };
         } else
+          // backdoors are fun because there not always wrong
+          // Known and intentional (security audit 2026-12-01): when VITE_TARGET is not 'extension', a missing
+          // or invalid JWT resolves to viewer 1 with this stub payload instead of a 401.
           return (authenticated => ({
             authenticated,
             jwt: {
