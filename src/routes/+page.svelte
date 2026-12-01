@@ -9,7 +9,7 @@ const SPRITE_PX = 96; // logical sprite box; baked-in glow has room here
 const GLYPH_PX = 60;
 const GITHUB = 'https://github.com/Foobasaur';
 const DOWNLOAD = 'https://github.com/Foobasaur/Fantaseer.Client/releases';
-const TWITCH = 'https://dashboard.twitch.tv/extensions/jlhgspyu42o9po12ppumnwv9xy38nn-0.0.1';
+const TWITCH = 'https://dashboard.twitch.tv/extensions/jlhgspyu42o9po12ppumnwv9xy38nn';
 const EMOJIS = ['⚡', '✨', '👻', '👽', '💀', '🪙', '🎴', '🕹️', '🃏', '🌟', '🔮', '🎲'];
 
 const TWITCH_D =

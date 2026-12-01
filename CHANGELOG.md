@@ -1,6 +1,33 @@
-# Fantaseer — Twitch Extension Review Walkthrough (v0.0.1)
+# Fantaseer — Twitch Extension Review Walkthrough (v0.0.2)
 
 > For the **Walkthrough Guide and Change Log** field when moving from Hosted Test → Review.
+
+---
+
+## Change Log — v0.0.2
+
+**Source:** https://github.com/Foobasaur/fantaseer (branch `0.0.2`) — full diff since v0.0.1: https://github.com/Foobasaur/fantaseer/compare/main...0.0.2
+
+No new features, permissions, or external domains. This release is a stability and polish update to v0.0.1. The three pillars (Fantasy, Scores, Pickaroo) work as described in the walkthrough below.
+
+### Viewer-facing changes
+
+- **Identity sharing:** fixed viewer handling so the extension unlocks reliably after the viewer accepts the "Share Identity to Continue" prompt.
+- **Fantasy, new draft:** starting a draft now opens its own screen with a loading state while the card pool loads, and an error state if it fails. The Confirm button is disabled while a draft is submitting.
+- **Fantasy, draft browser:** reworked card grid and deck drawer layout (card width and header overflow fixes). Filter options are now built from the current card pool.
+- **Scores:** leaderboard and podium layout cleaned up; long usernames truncate correctly.
+- Empty and loading states are consistent across all views.
+
+### Backend (EBS) changes
+
+- Hearthstone card data is cached server-side instead of being fetched on each request.
+- Leaderboard summary queries rewritten for performance; scoring results are unchanged.
+- EBS waits for the game module to finish loading and returns clearer errors when a game is not available.
+
+### Packaging
+
+- The extension build guarantees the Twitch Extension Helper script is loaded before any app script.
+- No changes to requested capabilities, allowlisted domains, or the broadcaster configuration view. The extension calls the same EBS host as v0.0.1.
 
 ---
 
@@ -20,7 +47,7 @@ Fantaseer is a game-agnostic fantasy-draft and pick'em platform delivered as a T
 
 All three pillars are live in this version:
 
-| Pillar       | Tagline   | Status in v0.0.1                                                          |
+| Pillar       | Tagline   | Status in v0.0.2                                                          |
 | ------------ | --------- | ------------------------------------------------------------------------- |
 | **Fantasy**  | Draft 'em | **Live** — viewers draft a lineup; picks that appear in play are rewarded |
 | **Scores**   | Beat 'em  | **Live** — per-channel leaderboard rolling up fantasy and Pickaroo points |
@@ -131,6 +158,6 @@ The extension appears in the channel's viewer-facing surface. Open it from the l
 - The broadcaster configures the extension from the channel's config view **after completing Broadcaster Setup** (plugin installed + authorized).
 - **No shared broadcaster credentials are provided** — broadcaster access is self-serve. Authorizing the review team's own QA Twitch account through the Fantaseer Client (Broadcaster Setup, Step 3) creates its Player; that account can then act as broadcaster and use the configuration view on its own channel.
 
-### Known scope limits in v0.0.1
+### Known scope limits in v0.0.2
 
 - Single game supported (**Hearthstone**); additional games are roadmap items.
